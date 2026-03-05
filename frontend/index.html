@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RS AI - Video Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎬 RS AI Video Generator</h1>
+            <p>Create stunning videos from text prompts powered by AI</p>
+        </header>
+
+        <main class="main-content">
+            <div class="card form-card">
+                <h2>Generate Video</h2>
+                
+                <form id="videoForm" class="form-group">
+                    <!-- Prompt Input -->
+                    <div class="form-field">
+                        <label for="prompt">Video Description *</label>
+                        <textarea 
+                            id="prompt" 
+                            name="prompt" 
+                            placeholder="Describe the video you want to generate. E.g., 'A serene ocean sunset with waves crashing on the beach'"
+                            rows="4"
+                            required
+                        ></textarea>
+                        <small class="char-count"><span id="charCount">0</span>/1000</small>
+                    </div>
+
+                    <!-- Provider Selection -->
+                    <div class="form-field">
+                        <label for="provider">AI Provider *</label>
+                        <select id="provider" name="provider" required>
+                            <option value="runway">RunwayML (Recommended)</option>
+                            <option value="animatediff">AnimateDiff</option>
+                        </select>
+                    </div>
+
+                    <!-- Model Selection -->
+                    <div class="form-field" id="modelField">
+                        <label for="model">Model Variant *</label>
+                        <select id="model" name="model">
+                            <option value="gen4.5">Gen 4.5 (Recommended)</option>
+                            <option value="gen3a_turbo">Gen 3a Turbo</option>
+                            <option value="veo3">VEO 3</option>
+                            <option value="veo3.1">VEO 3.1</option>
+                            <option value="veo3.1_fast">VEO 3.1 Fast</option>
+                        </select>
+                    </div>
+
+                    <!-- Duration Selection -->
+                    <div class="form-field">
+                        <label for="duration">Video Duration (seconds)</label>
+                        <div class="duration-input">
+                            <input 
+                                type="range" 
+                                id="durationSlider" 
+                                min="1" 
+                                max="60" 
+                                value="5"
+                                title="Video duration in seconds"
+                            >
+                            <input 
+                                type="number" 
+                                id="duration" 
+                                name="duration" 
+                                min="1" 
+                                max="60" 
+                                value="5"
+                            >
+                            <span>seconds</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-primary" id="submitBtn">
+                        <span class="btn-text">Generate Video</span>
+                        <span class="btn-loader">
+                            <span class="spinner"></span> Generating...
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Status Card -->
+            <div id="statusCard" class="card status-card hidden">
+                <h2>Generation Status</h2>
+                <div class="status-content">
+                    <p><strong>Job ID:</strong> <code id="jobId"></code></p>
+                    <p><strong>Provider:</strong> <span id="statusProvider"></span></p>
+                    <p><strong>Status:</strong> <span id="statusText" class="status-badge status-processing">Processing</span></p>
+                    <p><strong>Prompt:</strong> <span id="statusPrompt"></span></p>
+                </div>
+                <div class="status-actions">
+                    <button class="btn btn-secondary" id="checkStatusBtn">Check Status</button>
+                    <button class="btn btn-secondary" id="newVideoBtn">Generate New Video</button>
+                </div>
+            </div>
+
+            <!-- Error Card -->
+            <div id="errorCard" class="card error-card hidden">
+                <h3>⚠️ Error</h3>
+                <p id="errorMessage"></p>
+                <button class="btn btn-secondary" onclick="hideError()">Dismiss</button>
+            </div>
+
+            <!-- Success Card -->
+            <div id="successCard" class="card success-card hidden">
+                <h3>✅ Success</h3>
+                <p id="successMessage"></p>
+                <p><em id="successDetail"></em></p>
+            </div>
+
+            <!-- Info Sections -->
+            <div class="info-grid">
+                <div class="card info-card">
+                    <h3>📋 How It Works</h3>
+                    <ol>
+                        <li>Enter a detailed description of your desired video</li>
+                        <li>Select your preferred AI provider</li>
+                        <li>Choose video duration</li>
+                        <li>Click "Generate Video"</li>
+                        <li>Monitor the generation status</li>
+                    </ol>
+                </div>
+
+                <div class="card info-card">
+                    <h3>💡 Tips for Best Results</h3>
+                    <ul>
+                        <li>Be descriptive and specific in your prompts</li>
+                        <li>Include details about mood, style, and action</li>
+                        <li>Start with shorter videos (5-10 seconds)</li>
+                        <li>Mention the art style if desired (e.g., cinematic, anime, 3D)</li>
+                    </ul>
+                </div>
+
+                <div class="card info-card">
+                    <h3>⚙️ Configuration</h3>
+                    <p id="configInfo">Loading configuration...</p>
+                </div>
+
+                <div class="card info-card">
+                    <h3>🔗 API Integration</h3>
+                    <p><strong>RunwayML:</strong> Professional video generation API</p>
+                    <p><strong>AnimateDiff:</strong> Open-source animation framework</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 RS AI - Video Generation Platform. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
